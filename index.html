@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fonda la Mestiza - Comida Casera</title>
+    <!-- Fuentes: Lora (Serif) y Open Sans (Sans-serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Paleta de Colores y Variables */
+        :root {
+            --bg-crema: #FDFBF7;
+            --bg-beige: #F0EAD6;
+            --text-oscuro: #3E3832;
+            --acento-terracota: #B75233;
+            --acento-oliva: #7B8461;
+            --blanco: #FFFFFF;
+        }
+
+        /* Reseteo básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--bg-crema);
+            color: var(--text-oscuro);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Lora', serif;
+            font-weight: 600;
+            color: var(--text-oscuro);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Utilidades */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn-primario {
+            display: inline-block;
+            background-color: var(--acento-terracota);
+            color: var(--blanco);
+            padding: 12px 28px;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .btn-primario:hover {
+            background-color: #9C4226;
+        }
+
+        .btn-secundario {
+            display: inline-block;
+            background-color: transparent;
+            color: var(--acento-terracota);
+            border: 2px solid var(--acento-terracota);
+            padding: 10px 26px;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .btn-secundario:hover {
+            background-color: var(--acento-terracota);
+            color: var(--blanco);
+        }
+
+        /* Header y Navegación */
+        header {
+            background-color: var(--bg-crema);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            color: var(--acento-terracota);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links li a {
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links li a:hover {
+            color: var(--acento-terracota);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 20px;
+            text-align: center;
+            background-color: var(--bg-beige);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--acento-terracota);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+        }
+
+        /* Sobre Nosotros */
+        .nosotros {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .nosotros h2 {
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+        }
+
+        .nosotros p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: #555;
+        }
+
+        /* Platillos Destacados */
+        .menu {
+            padding: 80px 20px;
+            background-color: var(--bg-beige);
+        }
+
+        .menu h2 {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .grid-menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .card-platillo {
+            background-color: var(--blanco);
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border-top: 4px solid var(--acento-oliva);
+        }
+
+        .card-platillo h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--acento-terracota);
+        }
+
+        .card-platillo p {
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        /* Opiniones */
+        .opiniones {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .opiniones h2 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .rating-general {
+            font-size: 1.2rem;
+            color: #F5A623;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        .grid-opiniones {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card-opinion {
+            padding: 20px;
+            font-style: italic;
+            color: #555;
+            border-left: 3px solid var(--acento-terracota);
+            text-align: left;
+        }
+
+        .card-opinion .estrellas {
+            color: #F5A623;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .autor {
+            display: block;
+            margin-top: 15px;
+            font-weight: 600;
+            font-style: normal;
+            font-size: 0.9rem;
+            color: var(--text-oscuro);
+        }
+
+        /* Ubicación y Contacto */
+        .contacto {
+            padding: 80px 20px;
+            background-color: var(--acento-oliva);
+            color: var(--blanco);
+            text-align: center;
+        }
+
+        .contacto h2 {
+            color: var(--blanco);
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+        }
+
+        .info-contacto {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .info-item h3 {
+            color: var(--bg-beige);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .info-item p {
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+        }
+
+        .botones-contacto {
+            margin-top: 40px;
+        }
+
+        .botones-contacto .btn-primario {
+            background-color: var(--blanco);
+            color: var(--acento-oliva);
+        }
+
+        .botones-contacto .btn-primario:hover {
+            background-color: var(--bg-beige);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2C2A29;
+            color: var(--bg-crema);
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin-bottom: 5px;
+            opacity: 0.8;
+        }
+
+        /* Marca de agua Arvexion */
+        .arvexion-watermark {
+            background-color: #222;
+            color: #888;
+            text-align: center;
+            padding: 10px;
+            font-size: 11px;
+            font-family: 'Open Sans', sans-serif;
+            letter-spacing: 0.5px;
+        }
+        .arvexion-watermark a {
+            color: #aaa;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .arvexion-watermark a:hover {
+            color: #fff;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2.2rem; }
+            .nav-links { gap: 15px; }
+            .info-contacto { text-align: center; }
+            .card-opinion { border-left: none; border-top: 3px solid var(--acento-terracota); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Fonda la Mestiza</div>
+                <ul class="nav-links">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <h1>El Auténtico Sabor de Casa</h1>
+            <p>Comida casera con el sazón de la familia, recién hecha y directa a tu mesa. Un rincón de tradición en Puebla.</p>
+            <a href="tel:2226962456" class="btn-primario">Llámanos: 222 696 2456</a>
+        </div>
+    </section>
+
+    <!-- Sobre Nosotros -->
+    <section id="nosotros" class="nosotros">
+        <div class="container">
+            <h2>Nuestra Cocina</h2>
+            <p>Somos un espacio pequeño y acogedor dedicado a preservar la verdadera comida casera mexicana. En Fonda la Mestiza preparamos cada platillo con paciencia, ingredientes frescos y ese toque único que te hará recordar la cocina de mamá. Queremos que cada visita se sienta como llegar a casa.</p>
+        </div>
+    </section>
+
+    <!-- Platillos Destacados -->
+    <section id="menu" class="menu">
+        <div class="container">
+            <h2>Platillos Destacados</h2>
+            <div class="grid-menu">
+                <div class="card-platillo">
+                    <h3>Tortitas de Carne</h3>
+                    <p>Bañadas en salsa verde casera, acompañadas de arroz rojo y frijoles refritos.</p>
+                </div>
+                <div class="card-platillo">
+                    <h3>Enchiladas Poblanas</h3>
+                    <p>Tradicionales, servidas con pollo, crema fresca, queso espolvoreado y cebolla.</p>
+                </div>
+                <div class="card-platillo">
+                    <h3>Milanesa de Pollo</h3>
+                    <p>Crujiente por fuera, suave por dentro. Incluye guarnición de ensalada y papas.</p>
+                </div>
+                <div class="card-platillo">
+                    <h3>Guisado del Día</h3>
+                    <p>Diferente todos los días. Pregunta por nuestra especialidad casera de la jornada.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Opiniones -->
+    <section class="opiniones">
+        <div class="container">
+            <h2>Lo que dicen nuestros clientes</h2>
+            <div class="rating-general">Calificación: 5.0 ⭐ (Basado en 22 opiniones)</div>
+            
+            <div class="grid-opiniones">
+                <div class="card-opinion">
+                    <span class="estrellas">★★★★★</span>
+                    "Excelente lugar, la comida es deliciosa y las porciones muy generosas. Realmente se siente como estar en familia, la atención es súper cálida."
+                    <span class="autor">- Reseña de Cliente</span>
+                </div>
+                <div class="card-opinion">
+                    <span class="estrellas">★★★★★</span>
+                    "Un sazón inigualable. El guisado del día siempre sorprende y los precios son muy accesibles ($1-100 por persona). Mi fonda favorita en San Manuel."
+                    <span class="autor">- Reseña de Cliente</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ubicación y Contacto -->
+    <section id="contacto" class="contacto">
+        <div class="container">
+            <h2>Visítanos</h2>
+            <div class="info-contacto">
+                <div class="info-item">
+                    <h3>Ubicación</h3>
+                    <p>Av San Claudio 2220,</p>
+                    <p>Jardines de San Manuel, 72570</p>
+                    <p>Heroica Puebla de Zaragoza, Pue.</p>
+                </div>
+                <div class="info-item">
+                    <h3>Horario & Servicios</h3>
+                    <p><strong>Horario:</strong> Abierto, cerramos a las 6:00 p.m.</p>
+                    <p><strong>Servicios:</strong> Consumo en el lugar, Pedidos desde el automóvil, Entrega sin contacto.</p>
+                </div>
+                <div class="info-item">
+                    <h3>Contacto</h3>
+                    <p><strong>Teléfono:</strong> 222 696 2456</p>
+                    <p><strong>Rango de precio:</strong> $1-100 por persona</p>
+                </div>
+            </div>
+            <div class="botones-contacto">
+                <a href="https://maps.google.com/?q=Av+San+Claudio+2220,+Jardines+de+San+Manuel,+Puebla" target="_blank" class="btn-primario">Cómo llegar (Mapa)</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p><strong>Fonda la Mestiza</strong></p>
+            <p>Av San Claudio 2220, Puebla | Tel: 222 696 2456</p>
+        </div>
+    </footer>
+
+    <!-- Marca de agua de Arvexion -->
+    <div class="arvexion-watermark">
+        Desarrollado por Arvexion | <a href="https://www.arvexion.com" target="_blank">www.arvexion.com</a>
+    </div>
+
+</body>
+</html>
